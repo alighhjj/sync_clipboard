@@ -26,7 +26,6 @@ jobs:
         
     - name: Create config template
       run: |
-        copy config.json config.json.template
         Write-Output '{"username": "", "password": "", "server_url": "http://your-server-url:port/SyncClipboard.json"}' > config.json.template
         
     - name: Build with PyInstaller
