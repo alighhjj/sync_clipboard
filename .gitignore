@@ -35,5 +35,6 @@ env/
 .DS_Store
 
 # Project specific
-config.json  # Ignore configuration file with sensitive data
 *.log
+*.exe
+config.json
