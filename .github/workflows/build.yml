@@ -59,15 +59,20 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install pyinstaller
-        
+        pip install pillow
+
+    - name: Convert icon to icns
+      run: |
+        python -c "from PIL import Image; Image.open('icon.ico').save('icon.icns')"
+
     - name: Create config template
       run: |
         echo '{"username": "", "password": "", "server_url": "http://your-server-url:port/SyncClipboard.json"}' > config.json.template
-        
+
     - name: Build with PyInstaller
       run: |
-        pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --add-data "config.json.template:." sync_clipboard.py
-        
+        pyinstaller --noconfirm --onefile --windowed --icon=icon.icns --add-data "config.json.template:." sync_clipboard.py
+
     - name: Create Release
       uses: softprops/action-gh-release@v1
       if: startsWith(github.ref, 'refs/tags/')
